@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="min-h-full">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+    <div class="animate-slide-up">
+        <h1 class="text-3xl font-bold text-white mb-8">Statistik Produk</h1>
+
+        <!-- Stat cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+            <div class="rounded-2xl border border-slate-700/50 bg-slate-800/40 p-6 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-400">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8 4-8-4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-slate-400 text-sm font-medium">Total Produk</p>
+                        <p class="text-2xl font-bold text-white" th:text="${totalProducts}">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-2xl border border-slate-700/50 bg-slate-800/40 p-6 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-slate-400 text-sm font-medium">Rata-rata Harga</p>
+                        <p class="text-xl font-bold text-white" th:text="'Rp ' + ${#numbers.formatDecimal(averagePrice, 0, 'COMMA', 0, 'POINT')}">Rp 0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-2xl border border-slate-700/50 bg-slate-800/40 p-6 shadow-xl">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </span>
+                    <div>
+                        <p class="text-slate-400 text-sm font-medium">Stok &lt; 20</p>
+                        <p class="text-2xl font-bold text-white" th:text="${lowStockCount}">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total per category -->
+        <div class="rounded-2xl border border-slate-700/50 bg-slate-800/40 p-6 shadow-xl mb-6">
+            <h2 class="text-lg font-semibold text-slate-300 mb-4">Total Produk per Kategori</h2>
+            <ul class="space-y-3">
+                <li th:each="entry : ${totalPerCategory}" class="flex items-center justify-between py-2 border-b border-slate-700/50 last:border-0">
+                    <span class="text-slate-300" th:text="${entry.key}">Kategori</span>
+                    <span class="font-semibold text-cyan-400" th:text="${entry.value}">0</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Most expensive / cheapest -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6">
+                <h3 class="text-sm font-medium text-emerald-400/90 uppercase tracking-wider mb-2">Produk Termahal</h3>
+                <p class="text-white font-medium" th:text="${mostExpensive.name}">Nama</p>
+                <p class="text-emerald-300 text-lg font-bold mt-1" th:text="'Rp ' + ${#numbers.formatDecimal(mostExpensive.price, 0, 'COMMA', 0, 'POINT')}">Rp 0</p>
+            </div>
+            <div class="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6">
+                <h3 class="text-sm font-medium text-blue-400/90 uppercase tracking-wider mb-2">Produk Termurah</h3>
+                <p class="text-white font-medium" th:text="${cheapest.name}">Nama</p>
+                <p class="text-blue-300 text-lg font-bold mt-1" th:text="'Rp ' + ${#numbers.formatDecimal(cheapest.price, 0, 'COMMA', 0, 'POINT')}">Rp 0</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="min-h-full">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    <div class="animate-slide-up">
+        <h1 class="text-3xl font-bold text-white mb-2" th:text="${appName}">App Name</h1>
+        <p class="text-slate-400 mb-8">Version <span class="text-cyan-400 font-medium" th:text="${version}">1.0</span> · Author <span class="text-cyan-400 font-medium" th:text="${author}">-</span></p>
+
+        <h2 class="text-lg font-semibold text-slate-300 mb-4">Technologies Used</h2>
+        <div class="flex flex-wrap gap-3">
+            <span th:each="tech : ${technologies}"
+                  class="inline-flex items-center px-4 py-2 rounded-xl bg-slate-800/60 border border-slate-700/50 text-slate-300 text-sm font-medium hover:border-cyan-500/40 hover:text-cyan-400 transition">
+                <span th:text="${tech}">Tech</span>
+            </span>
+        </div>
+
+        <div class="mt-10">
+            <a th:href="@{/products}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all">
+                Ke Daftar Produk
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

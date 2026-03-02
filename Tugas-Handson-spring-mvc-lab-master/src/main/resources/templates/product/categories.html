@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="min-h-full">
+<head th:replace="~{fragments/layout :: head(title='Kategori Produk')}"></head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+    <div class="animate-slide-up">
+        <h1 class="text-3xl font-bold text-white mb-6">Kategori Produk</h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a th:each="cat : ${categories}" th:href="@{'/products/category/' + ${cat}}"
+               class="group flex items-center justify-between rounded-2xl border border-slate-700/50 bg-slate-800/40 px-6 py-4 hover:border-cyan-500/40 hover:bg-slate-700/40 transition-all duration-200 shadow-lg hover:shadow-cyan-500/10">
+                <span class="text-lg font-medium text-slate-200 group-hover:text-cyan-400 transition" th:text="${cat}">Category</span>
+                <span class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2 rounded-lg bg-cyan-500/20 text-cyan-400 text-sm font-semibold" th:text="${categoryCount[cat]}">0</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

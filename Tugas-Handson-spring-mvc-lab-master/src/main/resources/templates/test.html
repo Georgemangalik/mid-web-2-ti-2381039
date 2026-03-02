@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="min-h-full">
+<head th:replace="~{fragments/layout :: head(title='Test')}"></head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 max-w-2xl mx-auto w-full px-4 py-16 text-center">
+    <h1 class="text-2xl font-bold text-white" th:text="${message}">Message</h1>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
